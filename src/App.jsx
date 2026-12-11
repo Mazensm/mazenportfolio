@@ -1,68 +1,33 @@
-import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Mail, Linkedin, MapPin } from "lucide-react";
+import { ExternalLink, Github, GraduationCap, Linkedin, Mail, MapPin, Users } from "lucide-react";
+import { education, experience, leadership, profile, projects, toolkit } from "./data";
 
-export default function MazenPortfolio() {
-  const projects = useMemo(
-    () => [
-      {
-        name: "SkillSync",
-        blurb:
-          "Compare your resume vs a job description to see overlap, gaps, and extras.",
-        live:
-          "https://skillsync-c2jh2qw2z-mazen-mohammeds-projects.vercel.app/",
-        repo: "https://github.com/Mazensm/skillsync",
-        stack: ["React", "TypeScript", "Node", "Express"],
-      },
-      {
-        name: "InsightAI",
-        blurb:
-          "Upload PDFs/notes, get executive summaries, insights, and action items.",
-        live:
-          "https://insightai-web-public-jrv9odp2n-mazen-mohammeds-projects.vercel.app/",
-        repo: "https://github.com/Mazensm/insightai",
-        stack: ["Python", "FastAPI", "OpenAI API", "React"],
-      },
-      {
-        name: "MediTrack (in progress)",
-        blurb:
-          "Patient metrics dashboard: role-based auth, vitals trends, CSV/PDF exports.",
-        live: null,
-        repo: "https://github.com/mohammedms2/MediTrack",
-        stack: ["Angular", "Node", "PostgreSQL/Supabase", "Chart.js"],
-      },
-    ],
-    []
-  );
+const fadeUp = {
+  initial: { opacity: 0, y: 10 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+};
 
-  const Item = ({ children }) => (
-    <motion.li
-      initial={{ opacity: 0, y: 8 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="text-sm text-zinc-300 leading-6"
-    >
-      {children}
-    </motion.li>
-  );
+const KIND_STYLES = {
+  iOS: "text-sky-300 border-sky-900 bg-sky-950/40",
+  "Full stack": "text-violet-300 border-violet-900 bg-violet-950/40",
+  "Back end": "text-emerald-300 border-emerald-900 bg-emerald-950/40",
+  "Front end": "text-pink-300 border-pink-900 bg-pink-950/40",
+  AI: "text-amber-300 border-amber-900 bg-amber-950/40",
+};
 
+export default function Portfolio() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950/85 backdrop-blur">
-        <nav className="mx-auto max-w-6xl px-5 py-3 flex items-center justify-between">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <a href="#top" className="font-semibold tracking-wide">
-            Mazen Mohammed
+            {profile.name}
           </a>
-          <div className="flex items-center gap-4 text-sm">
-            <a href="#projects" className="hover:text-white">
-              Projects
-            </a>
-            <a href="#experience" className="hover:text-white">
-              Experience
-            </a>
-            <a href="#contact" className="hover:text-white">
-              Contact
-            </a>
+          <div className="flex items-center gap-4 text-sm text-zinc-300">
+            <a href="#projects" className="hover:text-white">Projects</a>
+            <a href="#experience" className="hover:text-white">Experience</a>
+            <a href="#contact" className="hover:text-white">Contact</a>
           </div>
         </nav>
       </header>
@@ -75,54 +40,23 @@ export default function MazenPortfolio() {
           className="grid gap-8 md:grid-cols-3"
         >
           <div className="md:col-span-2">
-            <h1 className="text-3xl md:text-4xl font-semibold leading-tight">
-              Software Engineer • AI‑curious • Product‑minded
-            </h1>
-            <p className="mt-4 text-zinc-300 max-w-2xl">
-              I build practical, user‑focused apps and APIs across the stack.
-              Recent work: resume‑to‑JD matching (SkillSync), document
-              summarization (InsightAI), and a patient metrics dashboard
-              (MediTrack).
-            </p>
+            <h1 className="text-3xl font-semibold leading-tight md:text-4xl">{profile.headline}</h1>
+            <p className="mt-4 max-w-2xl text-zinc-300">{profile.intro}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
-              <a
-                href="mailto:mazenmohammed.msm@gmail.com"
-                className="inline-flex items-center gap-2 rounded-2xl border border-zinc-800 px-4 py-2 hover:bg-zinc-900"
-              >
-                <Mail size={16} /> mazenmohammed.msm@gmail.com
-              </a>
-              <a
-                href="https://www.linkedin.com/in/mazen-mohammed-a7143a2b3/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-zinc-800 px-4 py-2 hover:bg-zinc-900"
-              >
-                <Linkedin size={16} /> LinkedIn
-              </a>
-              <a
-                href="https://github.com/Mazensm"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-zinc-800 px-4 py-2 hover:bg-zinc-900"
-              >
-                <Github size={16} /> GitHub
-              </a>
+              <ContactButton href={`mailto:${profile.email}`} icon={<Mail size={16} />} label={profile.email} />
+              <ContactButton href={profile.linkedin} icon={<Linkedin size={16} />} label="LinkedIn" external />
+              <ContactButton href={profile.github} icon={<Github size={16} />} label="GitHub" external />
             </div>
             <div className="mt-3 flex items-center gap-2 text-sm text-zinc-400">
-              <MapPin size={14} /> Richmond, VA
+              <MapPin size={14} /> {profile.location}
             </div>
           </div>
-          <div className="border border-zinc-800 rounded-2xl p-4 bg-zinc-900/30">
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
             <h2 className="font-medium">Toolkit</h2>
             <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-zinc-300">
-              <li>TypeScript / JS</li>
-              <li>Python / FastAPI</li>
-              <li>React / Next.js</li>
-              <li>Node / Express</li>
-              <li>Angular</li>
-              <li>PostgreSQL / Supabase</li>
-              <li>Tailwind</li>
-              <li>JWT / Auth</li>
+              {toolkit.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
             </ul>
           </div>
         </motion.div>
@@ -130,29 +64,29 @@ export default function MazenPortfolio() {
 
       <section id="projects" className="mx-auto max-w-6xl px-5 py-10">
         <h2 className="text-xl font-semibold">Projects</h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
+        <p className="mt-1 text-sm text-zinc-400">Every project has tests and CI. Live demos where it makes sense.</p>
+        <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <motion.article
-              key={p.name}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4"
-            >
+            <motion.article key={p.name} {...fadeUp} className="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-medium leading-tight">{p.name}</h3>
+                <div>
+                  <span className={`rounded-full border px-2 py-0.5 text-[11px] ${KIND_STYLES[p.kind] ?? "border-zinc-800 text-zinc-300"}`}>
+                    {p.kind}
+                  </span>
+                  <h3 className="mt-2 font-medium leading-tight">{p.name}</h3>
+                </div>
                 <div className="flex items-center gap-2">
                   {p.live && (
-                    <a href={p.live} target="_blank" rel="noreferrer" title="Live">
+                    <a href={p.live} target="_blank" rel="noreferrer" title={`${p.name} live demo`} aria-label={`${p.name} live demo`}>
                       <ExternalLink size={18} className="text-zinc-300 hover:text-white" />
                     </a>
                   )}
-                  <a href={p.repo} target="_blank" rel="noreferrer" title="GitHub">
+                  <a href={p.repo} target="_blank" rel="noreferrer" title={`${p.name} on GitHub`} aria-label={`${p.name} on GitHub`}>
                     <Github size={18} className="text-zinc-300 hover:text-white" />
                   </a>
                 </div>
               </div>
-              <p className="mt-2 text-sm text-zinc-300">{p.blurb}</p>
+              <p className="mt-2 flex-1 text-sm text-zinc-300">{p.blurb}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {p.stack.map((s) => (
                   <span key={s} className="rounded-full border border-zinc-800 bg-zinc-900 px-2 py-1 text-xs text-zinc-300">
@@ -167,54 +101,71 @@ export default function MazenPortfolio() {
 
       <section id="experience" className="mx-auto max-w-6xl px-5 py-10">
         <h2 className="text-xl font-semibold">Experience</h2>
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
+          {experience.map((e) => (
+            <motion.article key={`${e.org}-${e.when}`} {...fadeUp} className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
+              <h3 className="font-medium leading-tight">{e.title}</h3>
+              <p className="text-sm text-zinc-300">{e.org}</p>
+              <p className="mt-1 text-xs text-zinc-400">{e.when}</p>
+              <ul className="mt-3 space-y-2">
+                {e.bullets.map((b) => (
+                  <li key={b} className="text-sm leading-6 text-zinc-300">• {b}</li>
+                ))}
+              </ul>
+            </motion.article>
+          ))}
+        </div>
+
         <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <Card
-            title="TELUS Digital — Software Engineer Intern"
-            subtitle="May 2025 – Aug 2025"
-            bullets={[
-              "Built and enhanced web apps used by Fortune 500 clients using Angular + TypeScript.",
-              "Contributed across sprints: planning, demos, troubleshooting, and iterative improvements.",
-              "Presented progress to stakeholders; gathered feedback to drive continuous improvement.",
-            ]}
-          />
-          <Card
-            title="Global Tech Experience — Web Development Trainee"
-            subtitle="Jan 2024 – May 2024"
-            bullets={[
-              "Shipped interactive web experiences with HTML, CSS, Bootstrap, and JavaScript.",
-              "Integrated third‑party APIs and practiced UX prototyping and documentation reading.",
-              "Collaborated with a global team to complete technical tasks.",
-            ]}
-          />
+          <motion.article {...fadeUp} className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
+            <h3 className="flex items-center gap-2 font-medium">
+              <GraduationCap size={16} /> Education
+            </h3>
+            <p className="mt-2 text-sm text-zinc-300">{education.school}</p>
+            <p className="text-sm text-zinc-400">
+              {education.degree} · {education.when}
+            </p>
+          </motion.article>
+          <motion.article {...fadeUp} className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
+            <h3 className="flex items-center gap-2 font-medium">
+              <Users size={16} /> Leadership
+            </h3>
+            <ul className="mt-2 space-y-1.5">
+              {leadership.map((l) => (
+                <li key={l.title} className="text-sm text-zinc-300">
+                  {l.title}
+                  <span className="block text-xs text-zinc-400">{l.note}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.article>
         </div>
       </section>
 
       <section id="contact" className="mx-auto max-w-6xl px-5 py-10">
         <h2 className="text-xl font-semibold">Get in touch</h2>
-        <ul className="mt-4 space-y-2 text-sm text-zinc-300">
-          <Item><a className="hover:text-white" href="mailto:mazenmohammed.msm@gmail.com">mazenmohammed.msm@gmail.com</a></Item>
-          <Item><a className="hover:text-white" href="https://www.linkedin.com/in/mazen-mohammed-a7143a2b3/" target="_blank" rel="noreferrer">LinkedIn</a></Item>
-          <Item><a className="hover:text-white" href="https://github.com/Mazensm" target="_blank" rel="noreferrer">GitHub</a></Item>
-        </ul>
+        <p className="mt-2 text-sm text-zinc-300">I'm looking for entry level software engineering roles starting after May 2027.</p>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          <ContactButton href={`mailto:${profile.email}`} icon={<Mail size={16} />} label="Email me" />
+          <ContactButton href={profile.linkedin} icon={<Linkedin size={16} />} label="LinkedIn" external />
+        </div>
       </section>
 
       <footer className="border-t border-zinc-900 py-6 text-center text-xs text-zinc-500">
-        © {new Date().getFullYear()} Mazen Mohammed. Built with React, Tailwind, and framer‑motion.
+        © {new Date().getFullYear()} {profile.name}. Built with React, Tailwind, and framer-motion.
       </footer>
     </div>
   );
 }
 
-function Card({ title, subtitle, bullets }) {
+function ContactButton({ href, icon, label, external }) {
   return (
-    <article className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
-      <h3 className="font-medium leading-tight">{title}</h3>
-      <p className="text-xs text-zinc-400 mt-1">{subtitle}</p>
-      <ul className="mt-3 space-y-2">
-        {bullets.map((b, i) => (
-          <li key={i} className="text-sm text-zinc-300 leading-6">• {b}</li>
-        ))}
-      </ul>
-    </article>
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      className="inline-flex items-center gap-2 rounded-2xl border border-zinc-800 px-4 py-2 hover:bg-zinc-900"
+    >
+      {icon} {label}
+    </a>
   );
 }
