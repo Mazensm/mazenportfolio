@@ -9,11 +9,30 @@ export const profile = {
   email: "mazenmohammed.msm@gmail.com",
   linkedin: "https://www.linkedin.com/in/mazen-mohammed-a7143a2b3/",
   github: "https://github.com/Mazensm",
+  lookingFor: "Entry-level software engineering roles starting summer 2027 (iOS, backend, or full stack).",
 };
+
+export const about = [
+  "I'm a Computer Science senior at VCU and a two-time software engineer intern at TELUS Digital. This past summer I built features for a banking client's iOS app in Swift and SwiftUI. The summer before, I worked on Angular and TypeScript web apps used by Fortune 500 clients.",
+  "I like building things that hold up in the real world. That means writing tests first for the tricky parts, thinking about what happens when two requests hit at the same time, and caring about the people on the other end of the screen, whether that's someone using VoiceOver or someone managing five prescriptions.",
+  "Outside of class I run a student soccer league at VCU and help lead the Sudanese Student Association. Both taught me how to ship for real users, take feedback, and keep things running when it matters.",
+];
+
+export const stats = [
+  { value: "2", label: "summers as a SWE intern at TELUS Digital" },
+  { value: "9", label: "public projects, all with tests and CI" },
+  { value: "May 2027", label: "B.S. Computer Science, VCU" },
+];
 
 export const projects = [
   {
     name: "Relay",
+    featured: true,
+    highlights: [
+      "Ed25519 signatures and per-message X25519 + ChaCha20-Poly1305 encryption",
+      "Flood routing with dedup, hop limits and 24-hour store-and-forward",
+      "26 unit tests, including a simulated chain of phones",
+    ],
     kind: "iOS",
     blurb:
       "Encrypted messenger that works with no internet: messages hop phone to phone over Bluetooth with store-and-forward routing. Ed25519 signatures, per-message X25519 + ChaCha20-Poly1305, safety numbers.",
@@ -22,6 +41,12 @@ export const projects = [
   },
   {
     name: "Lumen",
+    featured: true,
+    highlights: [
+      "Live OCR that only speaks when text is stable, so it never chatters",
+      "Bill reader that rejects receipts and tells a $100 from a $1",
+      "Built for VoiceOver: large targets, spoken hints, no network code",
+    ],
     kind: "iOS",
     blurb:
       "On-device camera assistant for blind and low-vision people: reads text aloud, identifies US bills, describes scenes and where people are, and turns light into sound.",
@@ -30,6 +55,12 @@ export const projects = [
   },
   {
     name: "MedSafe",
+    featured: true,
+    highlights: [
+      "Checks ingredients, not names, so Excedrin + warfarin gets flagged",
+      "Scans pharmacy labels and parses directions like BID, PRN, every 8 hours",
+      "Actionable reminders, rolling 24-hour limits, DST-safe schedules",
+    ],
     kind: "iOS",
     blurb:
       "Medication reminders that catch dangerous drug interactions and accidental double doses. Scans pharmacy labels, enforces as-needed limits, and pulls official FDA labels.",
@@ -38,6 +69,12 @@ export const projects = [
   },
   {
     name: "Payments Ledger",
+    featured: true,
+    highlights: [
+      "Every transfer is balanced double-entry, enforced by the database",
+      "Idempotency keys survive retries and 12-way concurrent races",
+      "200 concurrent transfers with zero deadlocks, tested on real Postgres",
+    ],
     kind: "Back end",
     blurb:
       "Double-entry payments ledger API with idempotency keys, deadlock-free concurrent transfers, reversals, and database-enforced invariants, tested against real Postgres.",
@@ -46,6 +83,12 @@ export const projects = [
   },
   {
     name: "safe-redact",
+    featured: true,
+    highlights: [
+      "Flattens pages so redacted text can't be copied back out",
+      "Re-opens its own export to verify zero characters remain",
+      "Auto-detects emails, phones, SSNs and Luhn-valid card numbers",
+    ],
     kind: "Front end",
     blurb:
       "Real PDF and photo redaction in the browser: flattens pages so hidden text is actually gone, verifies the output, auto-detects PII, and strips photo GPS. Nothing is uploaded.",
@@ -55,6 +98,12 @@ export const projects = [
   },
   {
     name: "pii-shield",
+    featured: true,
+    highlights: [
+      "Validated detectors (Luhn, SSN rules, IP ranges) with 100% benchmark precision",
+      "Reversible pseudonyms so LLM answers can be restored locally",
+      "Typed with mypy strict, shipped as library, CLI and FastAPI service",
+    ],
     kind: "Python",
     blurb:
       "Library, CLI and API that finds and redacts personal data before it reaches logs or LLMs, with validated detectors and reversible pseudonymization. 100% precision/recall on its benchmark.",
@@ -63,6 +112,11 @@ export const projects = [
   },
   {
     name: "Gather",
+    highlights: [
+      "Race-safe waitlist that auto-promotes when someone cancels",
+      "QR ticket check-in for organizers at the door",
+      "Next.js, Postgres and Drizzle with an organizer dashboard",
+    ],
     kind: "Full stack",
     blurb:
       "Event platform for student orgs: RSVPs with an automatic, race-safe waitlist, QR ticket check-in, and an organizer dashboard.",
@@ -71,6 +125,11 @@ export const projects = [
   },
   {
     name: "Sentinel",
+    highlights: [
+      "Scheduled health checks with incident open/close tracking",
+      "Slack and Discord alerts through webhooks",
+      "Uptime and p95 latency stats, Dockerized with pytest",
+    ],
     kind: "Back end",
     blurb:
       "Uptime monitoring API: scheduled health checks, incidents, Slack/Discord webhook alerts, and uptime and p95 latency stats.",
@@ -79,6 +138,11 @@ export const projects = [
   },
   {
     name: "Spendwise",
+    highlights: [
+      "Decimal-exact money math, no floating point rounding errors",
+      "Forecasts overspending before the month ends",
+      "Face ID app lock and fully on-device data",
+    ],
     kind: "iOS",
     blurb:
       "Privacy-first budgeting app with Decimal-exact money math, budgets that forecast overspending before it happens, and Face ID app lock.",
