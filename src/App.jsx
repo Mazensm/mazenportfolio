@@ -13,7 +13,7 @@ const KIND_STYLES = {
   "Full stack": "text-violet-300 border-violet-900 bg-violet-950/40",
   "Back end": "text-emerald-300 border-emerald-900 bg-emerald-950/40",
   "Front end": "text-pink-300 border-pink-900 bg-pink-950/40",
-  AI: "text-amber-300 border-amber-900 bg-amber-950/40",
+  Python: "text-amber-300 border-amber-900 bg-amber-950/40",
 };
 
 export default function Portfolio() {

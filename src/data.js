@@ -2,9 +2,9 @@
 
 export const profile = {
   name: "Mazen Mohammed",
-  headline: "Software engineer building iOS and full stack apps",
+  headline: "Software engineer building iOS, web and backend systems",
   intro:
-    "Computer Science student at Virginia Commonwealth University, graduating May 2027. I've spent two summers as a software engineer intern at TELUS Digital, most recently building an iOS app for a banking client in Swift and SwiftUI. Outside of work I build apps people actually use, like the app that runs the student soccer league I organize.",
+    "Computer Science student at Virginia Commonwealth University, graduating May 2027. I've spent two summers as a software engineer intern at TELUS Digital, most recently building an iOS app for a banking client in Swift and SwiftUI. Outside of work I build software for real problems: an encrypted messenger that works without internet, a camera assistant for blind users, and a medication safety app.",
   location: "Alexandria, VA",
   email: "mazenmohammed.msm@gmail.com",
   linkedin: "https://www.linkedin.com/in/mazen-mohammed-a7143a2b3/",
@@ -13,20 +13,53 @@ export const profile = {
 
 export const projects = [
   {
-    name: "Pitchside",
+    name: "Relay",
     kind: "iOS",
     blurb:
-      "iPhone app for running a rec soccer league: balanced fixture generator, live match scoring, league table with real tiebreakers, and Swift Charts stats.",
-    repo: "https://github.com/Mazensm/pitchside-ios",
-    stack: ["Swift", "SwiftUI", "SwiftData", "Swift Charts", "XCTest"],
+      "Encrypted messenger that works with no internet: messages hop phone to phone over Bluetooth with store-and-forward routing. Ed25519 signatures, per-message X25519 + ChaCha20-Poly1305, safety numbers.",
+    repo: "https://github.com/Mazensm/relay-ios",
+    stack: ["Swift", "MultipeerConnectivity", "CryptoKit", "SwiftUI", "XCTest"],
   },
   {
-    name: "Spendwise",
+    name: "Lumen",
     kind: "iOS",
     blurb:
-      "Privacy-first budgeting app with Decimal-exact money math, budgets that forecast overspending before it happens, and Face ID app lock.",
-    repo: "https://github.com/Mazensm/spendwise-ios",
-    stack: ["Swift", "SwiftUI", "SwiftData", "LocalAuthentication"],
+      "On-device camera assistant for blind and low-vision people: reads text aloud, identifies US bills, describes scenes and where people are, and turns light into sound.",
+    repo: "https://github.com/Mazensm/lumen-ios",
+    stack: ["Swift", "Vision", "AVFoundation", "SwiftUI", "Accessibility"],
+  },
+  {
+    name: "MedSafe",
+    kind: "iOS",
+    blurb:
+      "Medication reminders that catch dangerous drug interactions and accidental double doses. Scans pharmacy labels, enforces as-needed limits, and pulls official FDA labels.",
+    repo: "https://github.com/Mazensm/medsafe-ios",
+    stack: ["Swift", "SwiftData", "VisionKit", "UserNotifications", "openFDA"],
+  },
+  {
+    name: "Payments Ledger",
+    kind: "Back end",
+    blurb:
+      "Double-entry payments ledger API with idempotency keys, deadlock-free concurrent transfers, reversals, and database-enforced invariants, tested against real Postgres.",
+    repo: "https://github.com/Mazensm/payments-ledger",
+    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Testcontainers"],
+  },
+  {
+    name: "safe-redact",
+    kind: "Front end",
+    blurb:
+      "Real PDF and photo redaction in the browser: flattens pages so hidden text is actually gone, verifies the output, auto-detects PII, and strips photo GPS. Nothing is uploaded.",
+    live: "https://mazensm.github.io/safe-redact/",
+    repo: "https://github.com/Mazensm/safe-redact",
+    stack: ["TypeScript", "pdf.js", "pdf-lib", "Vite", "Playwright"],
+  },
+  {
+    name: "pii-shield",
+    kind: "Python",
+    blurb:
+      "Library, CLI and API that finds and redacts personal data before it reaches logs or LLMs, with validated detectors and reversible pseudonymization. 100% precision/recall on its benchmark.",
+    repo: "https://github.com/Mazensm/pii-shield",
+    stack: ["Python", "FastAPI", "mypy strict", "pytest", "PyPI-ready"],
   },
   {
     name: "Gather",
@@ -45,30 +78,12 @@ export const projects = [
     stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "pytest"],
   },
   {
-    name: "Folio",
-    kind: "Front end",
+    name: "Spendwise",
+    kind: "iOS",
     blurb:
-      "Resume builder with a live print-ready preview, three templates, PDF export, and a keyword checker against job postings.",
-    live: "https://mazensm.github.io/folio-resume-builder/",
-    repo: "https://github.com/Mazensm/folio-resume-builder",
-    stack: ["React", "TypeScript", "Tailwind", "Zustand", "Vitest"],
-  },
-  {
-    name: "SkillSync",
-    kind: "Full stack",
-    blurb:
-      "Finds your skill gaps against real job postings and builds a prerequisite-ordered learning plan with time estimates.",
-    live: "https://mazensm.github.io/skillsync/",
-    repo: "https://github.com/Mazensm/skillsync",
-    stack: ["TypeScript", "React", "Express", "Zod"],
-  },
-  {
-    name: "InsightAI",
-    kind: "AI",
-    blurb:
-      "Turns documents and meeting notes into summaries, action items with owners and due dates, and risks. OpenAI structured outputs or a built-in summarizer.",
-    repo: "https://github.com/Mazensm/insightai",
-    stack: ["Python", "FastAPI", "OpenAI API", "React"],
+      "Privacy-first budgeting app with Decimal-exact money math, budgets that forecast overspending before it happens, and Face ID app lock.",
+    repo: "https://github.com/Mazensm/spendwise-ios",
+    stack: ["Swift", "SwiftUI", "SwiftData", "LocalAuthentication"],
   },
 ];
 
@@ -114,6 +129,7 @@ export const leadership = [
 
 export const toolkit = [
   "Swift / SwiftUI",
+  "Java / Spring Boot",
   "TypeScript / JavaScript",
   "Python",
   "React / Next.js",
@@ -122,5 +138,6 @@ export const toolkit = [
   "Angular",
   "PostgreSQL",
   "Docker",
+  "Cryptography (CryptoKit)",
   "Git / CI",
 ];
