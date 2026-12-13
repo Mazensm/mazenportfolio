@@ -32,10 +32,12 @@ export const projects = [
       "Tool-calling agent loop that works with OpenAI, Azure OpenAI and local models",
       "Guardrails in code: personal data never reaches the LLM, security issues always escalate",
       "Evaluation harness scores accuracy and audits for data leaks on every push",
+      "Deployed on Azure Container Apps from a GitHub-built Docker image",
     ],
     kind: "AI",
     blurb:
       "LLM agent that triages IT support tickets: searches a knowledge base, checks service status, then answers with cited steps or escalates to the right team.",
+    live: "https://helpdesk-agent.nicemoss-0895a555.northcentralus.azurecontainerapps.io/",
     repo: "https://github.com/Mazensm/helpdesk-agent",
     stack: ["Python", "LLM agents", "FastAPI", "Docker", "Azure"],
   },
