@@ -20,11 +20,25 @@ export const about = [
 
 export const stats = [
   { value: "2", label: "summers as a SWE intern at TELUS Digital" },
-  { value: "9", label: "public projects, all with tests and CI" },
+  { value: "10", label: "public projects, all with tests and CI" },
   { value: "May 2027", label: "B.S. Computer Science, VCU" },
 ];
 
 export const projects = [
+  {
+    name: "Helpdesk AI Agent",
+    featured: true,
+    highlights: [
+      "Tool-calling agent loop that works with OpenAI, Azure OpenAI and local models",
+      "Guardrails in code: personal data never reaches the LLM, security issues always escalate",
+      "Evaluation harness scores accuracy and audits for data leaks on every push",
+    ],
+    kind: "AI",
+    blurb:
+      "LLM agent that triages IT support tickets: searches a knowledge base, checks service status, then answers with cited steps or escalates to the right team.",
+    repo: "https://github.com/Mazensm/helpdesk-agent",
+    stack: ["Python", "LLM agents", "FastAPI", "Docker", "Azure"],
+  },
   {
     name: "Relay",
     featured: true,

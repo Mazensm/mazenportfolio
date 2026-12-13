@@ -16,6 +16,7 @@ const KIND_STYLES = {
   "Back end": "text-emerald-300 border-emerald-800/70 bg-emerald-950/50",
   "Front end": "text-pink-300 border-pink-800/70 bg-pink-950/50",
   Python: "text-amber-300 border-amber-800/70 bg-amber-950/50",
+  AI: "text-emerald-200 border-teal-700/70 bg-teal-950/50",
 };
 
 const FILTERS = ["All", ...Array.from(new Set(projects.map((p) => p.kind)))];
